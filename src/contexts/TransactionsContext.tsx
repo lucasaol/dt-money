@@ -1,5 +1,6 @@
-import { ReactNode, createContext, useEffect, useState } from "react";
+import { ReactNode, useEffect, useState, useCallback } from "react";
 import { api } from "../lib/axios";
+import { createContext } from "use-context-selector";
 
 interface Transaction {
     id: number;
@@ -33,7 +34,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
 
     const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-    async function getTransactions(query?: string) {
+    const getTransactions = useCallback(async (query?: string) => {
         const response = await api.get('/transactions', {
             params: {
                 q: query,
@@ -42,9 +43,9 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
             }
         });        
         setTransactions(response.data);
-    }
+    }, []);
 
-    async function createTransaction(data: CreateTransactionInput) {
+   const createTransaction = useCallback(async (data: CreateTransactionInput) => {
         const {description, price, category, type} = data;
         const response = await api.post('/transactions', {
             description, 
@@ -55,11 +56,11 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
         });
 
         setTransactions(state => [response.data, ...state]);
-    }
+    }, []);
 
     useEffect(() => {
         getTransactions();
-    }, []);
+    }, [getTransactions]);
 
     return (
         <TransactionsContext.Provider value={

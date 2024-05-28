@@ -47,6 +47,14 @@
       "category": "teste",
       "type": "income",
       "createdAt": "2024-05-28T18:43:54.101Z"
+    },
+    {
+      "id": "ccbd",
+      "description": "Janta",
+      "price": 35,
+      "category": "Alimentação",
+      "type": "outcome",
+      "createdAt": "2024-05-28T19:05:20.054Z"
     }
   ]
 }
