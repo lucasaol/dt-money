@@ -5,6 +5,8 @@ import { ArrowCircleDown, ArrowCircleUp, X } from "phosphor-react";
 import { Controller, useForm } from "react-hook-form";
 import * as z from 'zod';
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useContext } from "react";
+import { TransactionsContext } from "../../contexts/TransactionsContext";
 
 const newTransactionFormSchema = z.object({
     description: z.string(),
@@ -17,6 +19,8 @@ type NewTransactionFormInputs = z.infer<typeof newTransactionFormSchema>;
 
 export function NewTransactionModal() {
 
+    const { createTransaction } = useContext(TransactionsContext);
+
     const {
         control,
         register,
@@ -28,8 +32,11 @@ export function NewTransactionModal() {
         resolver: zodResolver(newTransactionFormSchema)
     });
 
-    function handleCreateTransaction(data: NewTransactionFormInputs) {
-        console.log(data);
+    async function handleCreateTransaction(data: NewTransactionFormInputs) {
+        const {description, price, category, type} = data;
+        createTransaction({
+            description, price, category, type
+        });
     }
 
     return (

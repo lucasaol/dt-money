@@ -1,20 +1,44 @@
 {
-    "transactions": [
-        {
-            "id": 1,
-            "description": "Desenvolvimento de website",
-            "type": "income",
-            "category": "Venda",
-            "price": 14000,
-            "createdAt": "2024-05-28T16:25:11.461Z"
-        },
-        {
-            "id": 2,
-            "description": "Almoço",
-            "type": "outcome",
-            "category": "Alimentação",
-            "price": 50,
-            "createdAt": "2024-05-28T13:27:11.461Z"
-        }
-    ]
+  "transactions": [
+    {
+      "id": "1",
+      "description": "Desenvolvimento de website",
+      "type": "income",
+      "category": "Venda",
+      "price": 14000,
+      "createdAt": "2024-05-28T16:25:11.483Z"
+    },
+    {
+      "id": "2",
+      "description": "Almoço",
+      "type": "outcome",
+      "category": "Alimentação",
+      "price": 50,
+      "createdAt": "2024-05-28T13:27:11.483Z"
+    },
+    {
+      "id": "450b",
+      "description": "descripcao",
+      "price": 123,
+      "category": "cateogry",
+      "type": "outcome",
+      "createdAt": "2024-05-28T18:14:09.483Z"
+    },
+    {
+      "id": "8fbc",
+      "description": "nova pelo context",
+      "price": 500,
+      "category": "teste",
+      "type": "income",
+      "createdAt": "2024-05-28T18:25:15.122Z"
+    },
+    {
+      "id": "7165",
+      "description": "segunda nova pelo context",
+      "price": 25,
+      "category": "teste",
+      "type": "outcome",
+      "createdAt": "2024-05-28T18:25:25.964Z"
+    }
+  ]
 }
