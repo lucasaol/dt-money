@@ -23,6 +23,7 @@ export function NewTransactionModal() {
 
     const {
         control,
+        reset,
         register,
         handleSubmit, 
         formState: {
@@ -37,6 +38,8 @@ export function NewTransactionModal() {
         createTransaction({
             description, price, category, type
         });
+
+        reset();
     }
 
     return (
