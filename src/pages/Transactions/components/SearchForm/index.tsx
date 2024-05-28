@@ -3,6 +3,8 @@ import { SearchFormContainer } from "./styles";
 import { useForm } from "react-hook-form";
 import * as z from 'zod';
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useContext } from "react";
+import { TransactionsContext } from "../../../../contexts/TransactionsContext";
 
 const searchFormSchema = z.object({
     query: z.string()
@@ -11,6 +13,8 @@ const searchFormSchema = z.object({
 type SearchFormInputs = z.infer<typeof searchFormSchema>;
 
 export function SearchForm() {
+
+    const { getTransactions } = useContext(TransactionsContext);
 
     const { 
         register, 
@@ -22,8 +26,8 @@ export function SearchForm() {
         resolver: zodResolver(searchFormSchema)
     });
 
-    function handleSearch(data: SearchFormInputs) {
-        console.log(data);
+    async function handleSearch(data: SearchFormInputs) {
+        await getTransactions(data.query);
     }
 
     return (
