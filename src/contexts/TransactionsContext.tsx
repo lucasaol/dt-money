@@ -26,7 +26,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
     async function getTransactions() {
         const response = await fetch('http://localhost:3333/transactions');
         const data = await response.json();
-
+        
         setTransactions(data);   
     }
 
@@ -35,7 +35,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
     }, []);
 
     return (
-        <TransactionsContext.Provider value={{transactions: []}}>
+        <TransactionsContext.Provider value={{transactions: transactions}}>
             {children}
         </TransactionsContext.Provider>
     );
